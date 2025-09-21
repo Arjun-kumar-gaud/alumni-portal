@@ -1,0 +1,67 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+</head>
+
+<body>
+ <section>
+  <div classs="container-fluid">
+  <div class="row">
+  <div class="card w-100">
+  
+  <div class="card-header">
+  <div class="card-title">
+  <span class="fw-bold"> Recent Enquiries from Visitors</span>
+  </div>
+  </div>
+  
+  <div class="card-body">
+  
+  <div class="table-responsive">
+  
+  <table class="table table-borderd table-hover scrollbar-table " id="example">
+  <thead>
+    <tr class="text-center">
+      <th>sr.no</th>
+      <th>Name</th>
+      <th>contactno</th>
+      <th>Email Address</th>
+      <th> Enquiry Message</th>
+      <th> Enquiry date</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+  <tr th:each="d, srno:${enqlist}">
+  <td class="text-center" th:text="${srno.index+1}">1</td>
+ 
+  <td th:text="${d.firstname +' '+ d.lastname}">
+  <span>firstname</span> <span>lastname</span>
+  </td>
+  <td class="text-center" th:text="${d.contactno}"> 0000000000</td>
+  <td th:text="${d.email}">@gmil.com</td>
+  <td th:text="${d.enqmessage}">this is dummy text for enq message</td>
+  <td class="text-center" th:text="${d.enquiredate}">01/01/2025</td>
+  
+  
+  <td class="text-center"> 
+  <a th:href="@{delete(id=${d.id})}" class="text-decoration-none"> 
+  <i class="fa-solid fa-trash-can fa-2" onclick="return confirm('Are you sure want to Delete ?')" style="color: #9a4032; font-size: 23px;"></i>
+  </a>
+  </td>
+  </tr>
+  </tbody>
+  
+  </table>
+  </div>
+  </div>
+  
+  
+  </div>
+  </div>
+  </div>
+ </section>
+ 
+</body>
+</html>

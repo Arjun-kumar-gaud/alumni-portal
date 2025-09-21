@@ -1,0 +1,212 @@
+<html th:replace="~{alumni/alumnibase::layout(~{::section})}">
+<head>
+</head>
+
+<body>
+
+<section>
+
+<div class="container-fluid">
+<div class="row">
+<div class="col-sm-9 mx-auto card py-2">
+<div class="row">
+<div class="col-md-12 py-3">
+
+
+<h3 class="text-center fw-bold"> Alumni <span class="text-spi1">Profile</span></h3></div>
+<div class="col-md-5 p-3 text-center">
+       <img th:if="${alumni.profilefic}" th:src="@{'/profile/'+${alumni.profilefic}}"  alt="image not found" src=""  class=" mx-auto thumbnail" style="height: 175px; width: 175px; cursor:pointer">
+       
+       <img alt="image not found" th:unless="${alumni.profilefic}" src="../assets/img/user_img.jpg" class="mx-auto thumbnail" style="height: 175px; width: 175px; cursor:pointer">
+    
+      
+</div>
+
+
+
+<div class="col-md-7 p-3 pt-4">
+      <table>
+      <tr>
+      <th> Name</th>
+      <td class="p-3">:</td>
+      <td th:text="${alumni.name}">Arjun</td>
+      </tr>
+      
+       <tr>
+      <th>SPIID</th>
+      <td  class="p-3">:</td>
+      <td th:text="${alumni.userid}">SPI/BE/2024</td>
+      </tr>
+      
+      
+       <tr>
+      <th> Contact No.</th>
+      <td class="p-3">:</td>
+      <td th:text="${alumni.contactno}">9845632548</td>
+      </tr>
+      
+       <tr>
+      <th> Email</th>
+      <td class="p-2">:</td>
+      <td th:text="${alumni.email}">arjun00@gmail.com</td>
+      </tr>
+      
+      
+      </table> 
+      
+      <div class="popup" id="popupBox">
+  <div class="popup-card">
+  <h6 class="fw-bold px-3 pt-2"> Alumni Picture <span id="closeBtn">&times;</span></h6>
+  <img alt="image not found" id="popupImg" src="">
+  </div>
+  </div>
+</div>
+
+
+<div class="col-md-12">
+         <hr>
+</div>
+
+
+</div>
+</div>
+</div>
+<!-- other alumni information   -->
+ <div class="row">
+     <div class="col-md-9 mx-auto card shadow">
+     
+          <div class="row">
+                <div class="col-md-9 mx-auto py-5">
+                 <h4 class="fw-bold"> Student Information</h4>
+                 <hr>
+             <table>
+              <tr>
+                 <th>Name</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.name}">arjun</td>
+             </tr>
+              <tr>
+                 <th>User Id</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.userid}">SPI/BC/2024</td>
+             </tr>
+             
+             <tr>
+                 <th>College Name</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.collegename}">M. J. P. G. P. kaushambi</td>
+             </tr>
+             
+             <tr>
+                 <th>Course</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.course}">DIPLOMA</td>
+             </tr>
+             
+             <tr>
+                 <th>Branch</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.branch}">COMPUTER SCIENCE & ENGINEERING</td>
+             </tr>
+             
+             <tr>
+                 <th>Year</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.year}">THIRD YEAR</td>
+             </tr>
+             <tr>
+                 <th>Date of Birth</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.dob}">20/09/2004</td>
+             </tr>
+             <tr>
+                 <th>Gender</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.gender}"> MALE</td>
+             </tr>
+             
+             <tr>
+                 <th>Contact Number</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.contactno}">8423992384</td>
+             </tr>
+              <tr>
+                 <th>Email</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.email}">arjun00@gmail.com</td>
+             </tr>
+             
+             <tr>
+                 <th>Address</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.address}">LUCKNOW</td>
+             </tr>
+             
+             
+             
+             
+             </table>
+             
+             <h4 class="fw-bold mt-5"> Softpro Information</h4>
+             <hr>
+             
+             <table>
+              <tr>
+                 <th>Certificate Number</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.certificateno}">SPI428282</td>
+             </tr>
+             
+            
+             
+              <tr>
+                 <th>Training Type</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.trainingtype}"> FULL STACK</td>
+             </tr>
+             
+              <tr>
+                 <th>Technology</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.technology}">JAVA WITH SPRING BOOT</td>
+             </tr>
+             
+              <tr>
+                 <th>Certificate Grade</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.certificategrade}">A++</td>
+             </tr>
+             
+             <tr>
+                 <th>Batch year</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.batchyear}">2024</td>
+             </tr>
+             <tr>
+                 <th>Registerd Date</th>
+                 <td class="p-3">:</td>
+                 <td th:text="${alumni.regdate}">01/01/2025</td>
+             </tr>
+             
+             <tr>
+                <th>Update</th>
+                <td class="p-3">:</td>
+                <td> <a th:href="@{updatAlumniInfo(id=${alumni.id})}" class="btn rounded-0 bg-success btn-success  px-4 py-2"> Update</a> </td>
+             </tr>
+             
+             
+             
+            
+             </table>
+                </div>
+          </div>
+     
+     </div>
+ </div>
+
+
+</div>
+
+</section>
+</body>
+</html>

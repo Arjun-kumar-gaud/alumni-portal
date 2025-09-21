@@ -1,0 +1,279 @@
+<html th:replace="~{base::layout(~{::section})}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="/img/spi_logo-removebg-preview.png">
+    <link rel="stylesheet" href="/css/bootstrap.css">
+
+    <script src="/js/bootstrap.bundle.js"></script>
+    <script src="/js/script.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <title>home page</title>
+</head>
+
+
+<body>
+<section>
+
+
+  <!-- slider start -->
+   <div class="row">
+    <div class="col-sm-12 p-0">
+        <div class="">
+            <div class="">
+            </div>
+            <div class="">
+              <div class="">
+                <img src="img/slider.png" class="d-block w-100" alt="...">
+                <div class="carousel-caption d-none d-md-block text-light bg-danger card-cody">
+                  <h1>Softpro Forever Community</h1>
+                  <h5>World - class Software Engineer who partner with and extend the capabilities of our  clients exiting <br> engineering teams to take in new areas of development</h5>
+                </div>
+              </div>
+             
+            
+            </div>
+           
+          </div>
+    </div>
+   </div>
+    <!-- slider end -->
+    <!-- Our team start  -->
+  <div class="row mt-5">
+    <div class="col-sm-9 mx-auto text-justify">
+      <div class="d-flex"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold">OUR <span class="text-spi1">TEAM</span></h2></div> <br>
+      <span class="text-gray fs-5 lh-lg">
+        Softpro India is a leading IT firm headquartered in the Capital city of Uttar Pradesh.
+      <b class="text-dark">  "Softpro's vision has always been to capotalize onn the efficiency of It Industry to serve Clients."</b>
+      We strive constantly to make Softpro a winning conpetitor both today and in the future. We cebrace bold strategies that will lead to our success in the marketplace.
+      softpro established itself in the year 2004 by <b class="text-dark">Er. Ajay Chaudhary, an engineering graduate from IET Lucknow and Er. SK Berma, an enginnering graduate from IIT Kanpur.</b>
+      Softpro stareted as a small company with a big bision with its goals oriented targets.
+      </span>
+
+    </div>
+  </div>
+<br>
+    <!-- our team end -->
+  <!-- notification and upcaming events start -->
+  <div class="row mt-5">
+    <div class="col-sm-9 mx-auto mt-5">
+      <div class="d-flex"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold">NOTIFICATION AND <span class="text-spi1 text"></span></h2></div>
+      <div class="row mt-5">
+        <div class="col-sm-6 mb-3 mb-sm-0">
+           <div class="card shadow">
+            <div class="text-spi2 py-2 px-2" style="background: rgba(204, 94, 75, 0.514);">
+           
+                <h5 class="card-title">Notification</h5>
+              </div>
+            <div class="card-body" style="height: 200px;">
+              
+              <div>
+                <marquee  behavior="scroll" direction="up" class="marquee h-100 " scrollamount="3" onmouseover="this.stop()" onmouseout="this.start()">
+                     <!-- <div class="" th:each="a, srno:${notificlist}">
+                        <span th:text="${srno.index+1+'.'}" class="fw-bold">1</span> &nbsp;<img src="/img/new.gif" style="height: 1.5rem; width: 4rem;" alt=""><span th:text="${a.notificationmsg}" class="fw-semibold fs-6 ">This is your notification message! This is your notification ! 
+                        </span>
+                        <hr>
+                     </div> -->
+                     <div class="d-flex mt-2" th:each="a, srno:${notificlist}" style="width: 100%; border-top: 1px solid gray">
+              
+                <div class="pt-2" style="float: left; width: 20%;"><img alt="image not found" src="../assets/img/new.gif" class="w-50"> </div>
+                
+                <div th:text="${a.notificationmsg}" class="pt-2" style="float: left; width: 80%"></div>
+                <hr>
+         </div>
+                </marquee>
+              </div>
+             
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card shadow rounded-0">
+           <div class="text-spi1 py-2 px-2" style="background: rgba(204, 94, 75, 0.514);">
+           
+                <h5 class="card-title">Events</h5>
+              </div>
+            <div class="card-body card-hover rounded-0" style="height: 200px;">
+             <marquee  behavior="scroll" direction="up" class="marquee h-100 " scrollamount="3" onmouseover="this.stop()" onmouseout="this.start()">
+                     <!-- <div class="" th:each="a, srno:${notificlist}">
+                        <span th:text="${srno.index+1+'.'}" class="fw-bold">1</span> &nbsp;<img src="/img/new.gif" style="height: 1.5rem; width: 4rem;" alt=""><span th:text="${a.notificationmsg}" class="fw-semibold fs-6 ">This is your notification message! This is your notification ! 
+                        </span>
+                        <hr>
+                     </div> -->
+                     <div class="d-flex mt-2" th:each="e, srno:${eventlist}" style="width: 100%; border-top: 1px solid gray">
+              
+                <div class="pt-2" style="float: left; width: 10%;" th:text="${e.eventstatus}"> </div><span class="p-2 fw-bold">:</span>
+                
+                <div th:text="${e.eventname}" class="pt-2" style="float: left; width: 80%"></div>
+                <hr>
+         </div>
+                </marquee>
+               
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   </div>
+  <!-- notification and upcaming events end -->
+  
+   <!-- our technologies start -->
+      <div class="row mt-5">
+        <div class="col-sm-9 text-center mx-auto"><br>
+          <div class="d-flex"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold">OUR <span class="text-spi1">TECHNOLOGIES</span></h2></div><br><br>
+          <div class="tech">
+             <div class="tec"><img src="/img/java.png" class="img-fluid" alt=""></div>
+             <div class="tec"><img src="/img/python1.png" class="img-fluid" alt=""></div>
+             <div class="tec"><img src="/img/php.png" class="img-fluid" alt=""></div>           
+             <div class="tec1"><img src="/img/android.png" class="img-fluid" alt=""></div>
+           </div>
+           <div class="tech">
+             <div class="tec"><img src="/img/mansys.jpg" class="img-fluid" alt=""></div>
+             <div class="tec"><img src="/img/msolid.png" class="img-fluid" alt=""></div>
+             <div class="tec"><img src="/img/eiot.jpg" class="img-fluid" alt=""></div>           
+             <div class="tec1"><img src="/img/eembed.png" class="img-fluid" alt=""></div>
+           </div>
+           <div class="tech">
+             <div class="tec2"><img src="/img/ematlab.png" class="img-fluid" alt=""></div>
+             <div class="tec2"><img src="/img/cstand.png" class="img-fluid" alt=""></div>
+             <div class="tec2"><img src="/img/auto.png" class="img-fluid" alt=""></div>           
+             <div class="tec3"><img src="/img/plc.png" class="img-fluid" alt=""></div>           
+           </div>
+          
+        </div>
+      </div>
+
+<!-- Success Story start  -->
+ <div class="row bg-Sstory mt-5">
+   <div class="col-sm-12 bg-sstor">
+    <div class="row">
+      <div class="col-sm-9 mx-auto text-light py-3 pt-5">
+        <div class="d-flex"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold">OUR <span class="text-spi1">SUCCESS STORY</span></h2></div><br>
+        <h4>01. Founded in 2004 as a small company with a big vision.</h4><br>
+        <h4>02. Maintained a phenomenal growth over the years.</h4><br>
+        <h4>03. Achieved total financial stability since inception and grown solely based on internally generated funds.</h4><br>
+        <h4>04. Consistent record of over 80% of business coming grom repeat customers.</h4><br>
+        <h4> 05. Spotless delivery record of many successful project deliveries over the years.</h4><br>
+        <h4>06. A dedicated team of brilliant software professionals.</h4><br>
+
+  
+  
+      </div>
+    </div>
+   </div>
+ </div>
+<!-- Success Story end -->
+ <!-- video gelarry start  -->
+  <div class="row mt-5">
+     <div class="col-sm-9 mx-auto py-5">
+      <div class="d-flex"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold">VIDEO <span class="text-spi1">GALLERY </span></h2></div>
+      <div class="row mt-5">
+        <div class="col-sm-4">
+
+          <div class="mx-auto vid-gallery p-2">
+             <iframe width="100%" height="100%" src="https://www.youtube.com/embed/K5ku09nL-Y4" title="REVAMPED APPRENTICESHIP TRAINING 2023-24 | SOFTPRO INDIA | LUCKNOW | NOIDA |" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> 
+
+          </div>
+
+        </div>
+        <div class="col-sm-4"><div class="mx-auto vid-gallery p-2">
+           <iframe width="100%" height="100%" src="https://www.youtube.com/embed/Y5zz_qI0iC8" title="19th Anniversary | Softpro India | Softpro Group | Lucknow |" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+        <div class="col-sm-4"><div class="mx-auto vid-gallery p-2">
+           <iframe width="100%" height="100%" src="https://www.youtube.com/embed/0k5-DqNCqjg" title="SOFTPRO II In-Bed Ultra Smooth AFO" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      </div>
+     
+    </div>
+  </div>
+ <!-- video gelarry end -->
+
+ <!-- Featured Topiics start  -->
+  <div class="row bg-light py-5">
+    <div class="col-sm-9 mx-auto text-feature">
+      <div class="d-flex"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold">FEATURED  <span class="text-spi1">TOPICS </span></h2></div>
+      <div class="row mt-5">
+        <div class="col-sm-6 mb-3 mb-sm-0">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text ">The Convergence of Life Sciences and Artificial Intelligence: Seizing Opportunities Mananging Risk</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text">Ukraine-Russia Crisis: Trade Sanctions & Export Controls</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-sm-6 mb-3 mb-sm-0">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text ">Wildife and Timber Trade Enforcement & Compliance</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text">Beneficial Ownership Information Reporting</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-sm-6 mb-3 mb-sm-0">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text ">The Second Trump Administration: Insights on New Executive Actions</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text">Repoductive Rights: Post-Dobbs Strategies, Counseling and Litigation Services</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-sm-6 mb-3 mb-sm-0">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text ">Environmental, Social and Corporate Governance (ESG)</p>
+
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="card">
+            <div class="card-body">
+              <p class="card-text">Bank Receivership Hub</p>
+              <a href="#">Read More..</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ <!-- Featured Topiics end -->
+ 
+
+</section>
+</body>
+</html>

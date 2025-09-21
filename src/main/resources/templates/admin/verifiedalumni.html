@@ -1,0 +1,119 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+</head>
+
+<body>
+ <section>
+  <div classs="container-fluid">
+  <div class="row">
+  <div class="card w-100">
+  
+  <div class="card-header">
+  <div class="card-title">
+  <span class="fw-bold"> Recent new joiners</span>
+  </div>
+  </div>
+  
+  <div class="card-body">
+  
+  <div class="table-responsive">
+  
+  <table class="table table-borderd table-hover scrollbar-table " id="example">
+  <thead>
+    <tr class="text-center">
+      <th>sr.no</th>
+      <th>Name</th>
+      <th>profilepic</th>
+      <th>SPI ID(userid)</th>
+      <th>contactno</th>
+      <th>Email Address</th>
+      <th> Gender</th>
+      <th>Dob</th>
+      <th>Address</th>
+      <th>certificate no</th>
+      <th>Certificategrade</th>
+      <th>batch year</th>
+      <th>Technology</th>
+      <th>training type</th>
+      <th> college Name</th>
+      <th>course</th>
+      <th>branch</th>
+      <th>year</th>
+      <th>Regdate</th>
+      <th>Update</th>
+      <th>Delete</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+  <tr th:each="n,srno:${alumnieList}">
+  <td class="text-center" th:text="${srno.index+1}">1</td>
+  <td th:text="${n.name}">arjun</td>
+  
+  <td>
+  <img class="thumbnail" alt="image not found" th:src="@{'/profile/'+${n.profilefic}}" style="height:40px; width:40px; cursor:pointer"/>
+  </td>
+  <td class="fw-bold" th:text="${n.userid}"> SPI/ST/2024/102</td>
+  <td  th:text="${n.contactno}">1234567890</td>
+  <td th:text="${n.email}">arjun@gmail.com</td>
+  <td th:text="${n.gender}">male</td>
+  <td th:text="${n.dob}">20/09/2004</td>
+  <td th:text="${n.address}">Lucknow</td>
+  <td th:text="${n.certificateno}"> 1104</td>
+  <td th:text="${n.certificategrade}">A++</td>
+  <td th:text="${n.batchyear}">2024</td>
+  <td th:text="${n.technology}">spring Boot</td>
+  <td th:text="${n.trainingtype}">Full Stack</td>
+  <td th:text="${n.collegename}"> Mjpgp</td>
+  <td th:text="${n.course}">diploma</td>
+  <td th:text="${n.branch}">cs</td>
+  <td th:text="${n.year}">3rd year</td>
+  <td th:text="${n.regdate}">11/08/2024</td>
+  <td class="text-center"> <a th:href="@{editdata(id=${n.id})}"><i class="fa-solid fa-file-pen" style="color: #48ad34; font-size: 23px;"></i></a> </td>
+  
+  
+  
+  
+  
+  <td class="text-center"> 
+  <a th:href="@{deletverifiewuser(id=${n.id})}" class="text-decoration-none"> 
+  <i class="fa-solid fa-trash-can fa-2" onclick="return confirm('Are you sure want to Delete ?')" style="color: #9a4032; font-size: 23px;"></i>
+  
+  </a>
+  </td>
+  
+
+   <td class="text-center" > 
+  <a class="text-decoration-none" th:href="@{alumnistatus(userid=${n.userid})}"> 
+  <button type="button" class="btn btn-success rounded-0">verfied</button>
+  </a>
+  </td>
+  </tr>
+  </tbody>
+  
+  </table>
+  
+   <div class="popup" id="popupBox">
+  <div class="popup-card">
+  <h6 class="fw-bold px-3 pt-2"> Alumni Picture <span id="closeBtn">&times;</span></h6>
+  <img alt="image not found" id="popupImg" src="">
+  </div>
+  </div>
+  </div>
+  </div>
+  
+  
+  </div>
+  </div>
+  </div>
+  <style>
+  td{
+  white-space:nowra !important
+  }
+  </style>
+ </section>
+ 
+</body>
+</html>

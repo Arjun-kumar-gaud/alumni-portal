@@ -1,0 +1,169 @@
+<html th:replace="~{alumni/alumnibase::layout(~{::section})}">
+	<head></head>
+	<body>
+		<section>
+		
+ 
+ 
+ <div class="container-fluid">
+ 
+ <div class="row">
+ <div class="col-md-11 mx-auto p-0">
+ 
+ <div class="row position-relative">
+   <div class="col-md-3">
+   <div class="card w-100 mb-3">
+   
+   <div class=" profile-bg pt-5 text-center pb-2">
+   
+     <div class="alumniprofile mx-auto mt-2">
+     
+     <img  th:if="${alumni.profilefic}" th:src="@{'/profile/'+${alumni.profilefic}}" alt="image not found" src="" class="w-100 h-100 thumbnail" style="border-radius: 50%; cursor:pointer">
+     <img alt="image not found" th:unless="${alumni.profilefic}" src="../assets/img/user_img.jpg" class="w-100" style="border-radius: 50%"> 
+       
+     </div>
+     <h5 th:text="${alumni.name}" class="pt-3 fw-bold mt-2" style="font-size: 19px;">Alumni Name</h5>
+   </div> 
+   
+ 
+   
+   <div class="text-center py-3" style="border-top:1px solid gray;">
+    <b>SPI ID :</b><span class="ps-1" th:text="${alumni.userid}">SPI/BT/2024</span>
+   
+   </div>
+    <div class="text-center py-3" style="border-top:1px solid gray;">
+    <b>Contact :</b><span class="ps-1" th:text="${alumni.contactno}">8423992384</span>
+    </div>
+    
+     <div class="popup" id="popupBox">
+  <div class="popup-card">
+  <h6 class="fw-bold px-3 pt-2"> Alumni Picture <span id="closeBtn">&times;</span></h6>
+  <img alt="image not found" id="popupImg" src="">
+  </div>
+  </div>
+   
+   </div>
+   
+   <!--second card  -->
+   
+   <div class="card w-100 m-1">
+   
+  
+   <div class="py-3 px-4">
+    <span class="fw-semibold">College :</span> <br><span class="ps-1" th:text="${alumni.collegename}">college name</span>
+   
+   </div>
+    <div class="py-2 px-4">
+    <span class="fw-semibold">Branch :</span> <span class="ps-1" th:text="${alumni.branch}">branch</span>
+    </div>
+    
+    
+   
+   </div>
+    <div class="card w-100 m-1">
+  
+    <div class="py-2 px-4" style="text-align: right;">
+    <span class="fw-semibold" ><a href="viewprofile" class="text-decoration-none">View more..</a></span> 
+    </div>
+    
+   
+   </div>
+   
+   <!-- second card end -->
+   </div>
+   
+   
+   
+   
+   <div class="col-md-6">
+      <div class="row">
+		<div th:each="j, srno:${joblist}" class="col-md-11 mx-auto card p-2 shadow">
+            <div class="">
+              <img th:src="@{'/JobBanner/'+${j.jobbanner}}" src="../img/socal_media.jpg" alt="" class="img-fluid" style="height: 500px; width: 100%;">
+
+			</div>
+			<div class=" mt-3 p-4">
+				<h3 class="fw-bold" th:text="${j.title}">Software Engineering</h3>
+				<p th:text="${j.companyname}" style="font-size: 17px;" class="fw-semibold">
+					Company Name : Softpro
+				</p>
+				<p  style="color: #777;">Location : <span th:text="${j.location}">Lucknow</span></p>
+				
+				
+				<span th:text="${j.description}">Description  Join our team as a Software Engineer and work 
+					on cutting-edge projects in web development, AI, and cloud 
+					technologies. Bring your passion for innovation and problem-solving
+					 to create scalable applications.</span>
+					 
+					 <br>
+					 <br>
+					<div class="d-flex justify-content-between">
+						<div class="float-left">
+							Company Email: <a th:text="${j.companyemail}" href="mailto:hr@techcorp.com">hr@softpro.com</a>
+						 
+					    </div>
+						<div  class="float-right" > Last Date : <span th:text="${j.lastdate}">01/01/2025</span></div>
+					</div>
+					 <hr>
+					 <p  class="text-center"><span class="fw-bold">Apply Link : &nbsp;</span> <a href="#" th:text="${j.applylink}">www.softpro.com</a></p>
+			</div>
+		</div>
+	   </div>	
+      
+       
+   </div>
+   
+   
+   
+   <div class="col-md-3">
+   
+   <div class="card w-100 sticky-top" style="top:80px;height: 70vh; z-index:1;">
+   
+      <div class="notice-img" style="height: 15%;">
+       <img alt="image not found" class="w-100" src="../assets/img/WhatsApp Image 2025-03-25 at 1.16.22 PM.jpeg">
+      </div>
+      
+      <div style="height: 75%" class="mt-2 px-3">
+         <marquee direction="up" onmouseover="this.stop()" onmouseout="this.start()" class="" style="height:48vh;">
+         
+        <!--  <table>
+         
+            <tr th:each="a, srno:${notificlist}">
+            <td class="w-25 pt-2">
+            <img alt="image not found" src="../assets/img/new.gif" class="w-100">
+            </td>
+            <td  class="w-75 pt-2" th:text="${a.notificationmsg}"> notification 1</td>
+           
+            </tr>
+            
+          
+            
+         </table> -->
+         
+         <div class="d-flex mt-2" th:each="a, srno:${notificlist}" style="width: 100%; border-top: 1px solid gray">
+              
+                <div class=" pt-2" style="float: left; width: 20%;"><img alt="image not found" src="../assets/img/new.gif" class="w-100"> </div>
+                
+                <div th:text="${a.notificationmsg}" class="pt-2" style="float: left; width: 80%"></div>
+                <hr>
+         </div>
+         
+         </marquee>
+      </div>
+   
+  
+      <div style="border-top: 2px solid gray;">
+      <h5 style="font-size: 18px;" class="fw-bold text-center text-spi2 pt-3"> Recent News</h5>
+      </div>
+   </div>
+   
+   </div>
+ </div>
+ 
+ </div>
+ 
+ </div>
+ </div>
+		</section>
+	</body>
+</html>

@@ -1,0 +1,85 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+
+</head>
+<body>
+ 
+  <section>
+  
+  <div class="container-fluid">
+  <div class="row">
+  <div class="card w-100">
+  
+  <div class="card-header">
+  <div class="card-title">
+  <span class="fw-bold"> Recent Feedback by Alumni</span>
+  </div>
+  </div>
+  
+  <div class="card-body">
+  
+  <div class="table-responsive">
+
+  <table class="table table-borderd table-hover scrollbar-table ">
+  <thead>
+  
+       <tr>
+         <th>sr no. </th>
+        <th>Name </th>
+        <th>Userid </th>
+        <th>Gender </th>
+        <th>College Name </th>
+        <th>Contact No. </th>
+        <th>Technology </th>
+        <th>Batch Year </th>
+        <th>Message </th>
+        <th>Reg Date </th>
+        <th>Delete </th>
+        
+       </tr>
+        
+  </thead>
+    <tbody>
+    <tr th:each="r, srno:${reslist}">
+       <td th:text="${srno.index+1}">1</td>
+       <td th:text="${r.name}">arjun</td>
+       <td th:text="${r.userid}">spa243</td>
+       <td th:text="${r.gender}">male</td>
+       <td th:text="${r.collegename}">mjpgp</td>
+       <td th:text="${r.contactno}">8423992384</td>
+       <td th:text="${r.technology}">java</td>
+       <td th:text="${r.batchyear}">2024</td>
+       <td th:text="${r.message}">this message of feedback</td>
+       <td th:text="${r.resdate}"></td>
+       
+       <td class="text-center"> 
+  <a th:href="@{deletefeedback(id=${r.id})}" class="text-decoration-none"> 
+  <i class="fa-solid fa-trash-can fa-2" onclick="return confirm('Are you sure want to Delete ?')" style="color: #9a4032; font-size: 23px;"></i>
+  </a>
+  
+  </td>
+    </tr>
+    
+    </tbody>
+    
+
+  
+  </table>
+  
+   </div>
+  </div>
+  
+  
+  </div>
+  </div>
+  </div>
+  <style>
+  td{
+  white-space:nowra !important
+  }
+  </style>
+  
+  </section>
+</body>
+</html>

@@ -1,0 +1,66 @@
+ <html th:replace="~{alumni/alumnibase::layout(~{::section})}">
+	<head></head>
+	<body>
+		<section>
+			
+            <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-7 mx-auto fw-bold fs-4 text-light mb-0">
+                  <div class="card bg-danger rounded-0 mb-0 py-3 ps-3 text-spi2">  Update ProfilePicture  </div>
+                </div>
+                <div class="col-md-7 mx-auto">
+                  <div class="card rounded-0 pb-4">
+                     <div class="profile w-50 mx-auto py-5 mb-4 mt-0">
+                        <img class="w-100" alt="" th:src="@{'/profile/' +  ${alumni.profilefic}}" th:if="${alumni.profilefic}">
+                       <img class="w-100" alt="" src="../assets/img/user_img.jpg" th:unless="${alumni.profilefic}">
+                     </div>
+          
+                     <form th:action="@{updateprofile}" method="post" enctype="multipart/form-data">
+                      <div class="row">
+                        <div class="col-sm-2"></div>
+                   
+                         <div class="col-sm-4"> 
+                             <input type="file" name="file" accept=".png, .jpg, .jpeg, .bmp" required="required" class="form-control rounded-0">
+                         </div>
+                 
+                       <div class="col-sm-4 px-3 text-center">
+                          <button type="submit" class=" py-2 px-1 bg-spi1 w-50 fw-bold text-light border-0">Update</button>
+                      </div>
+                 
+                 <div class="col-sm-2"></div>
+                 </div>
+               </form>
+           </div>
+         </div>
+        </div>
+      </div> 
+  
+	                          
+    </section>
+	</body>
+</html>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

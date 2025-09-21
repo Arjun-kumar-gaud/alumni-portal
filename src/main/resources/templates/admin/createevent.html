@@ -1,0 +1,93 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+
+</head>
+<body>
+ 
+  <section>
+  
+   <style>
+   label{
+    font-weight: bolder;
+   }
+   </style>
+  
+  <div class="container-fluid">
+  
+       <div class="col-md-8 mx-auto p-5 card">
+       
+        <h4 class="fw-bold mt-3">Create <span class="text-spi1">Events</span></h4>
+        
+        <hr>
+ 
+  
+  <p th:if="${msg}" th:text="${msg}"></p>
+  
+  <form method="post" enctype="multipart/form-data" th:object="${dto}">
+     <div class="form-group">
+     <label> Event Name</label>
+     <input type="text" th:field="${dto.eventname}" class="form-control rounded-0 spi" placeholder="Enter job title ..">
+     </div>
+     
+     
+      <div class="form-group">
+     <label> Select Event Type</label>
+     <select th:field="${dto.eventtype}" class="form-control rounded-0 spi">
+              <option value="">-- select--</option>
+              <option value="Reunion">Reunion</option>
+              <option value="Networking">Networking</option>
+              <option value="Webinar">Webinar</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Seminar">Seminar</option>
+              <option value="Fundraiser">Fundraiser</option>
+     
+     </select>
+     </div>
+     
+      <div class="form-group">
+     <label> Enter EventHost</label>
+     <input type="text" th:field="${dto.eventhost}"  class="form-control rounded-0 spi" placeholder="Enter EventHost ..">
+     <small class="text-muted form-text"> you can enter your location as a link or indivisual location</small>
+     </div>
+     
+      <div class="form-group">
+     <label> Enter Location</label>
+     <input type="text" th:field="${dto.location}"  class="form-control rounded-0 spi" placeholder="Enter Location">
+     </div>
+     
+      <div class="form-group">
+     <label> Enter Data-Time </label>
+     <input type="datetime-local" th:field="${dto.datetime}"  class="form-control rounded-0 spi">
+     </div>
+     
+       <div class="form-group">
+     <label> Add Event Banner</label>
+     <input type="file" accept=".png, .jpg, .jpeg, .webp" th:field="${dto.eventbanner}"  class="form-control rounded-0 spi" id="jobbanner">
+     <small class="form-text text-muted">Please Upload only lower than 5MB files</small>
+     </div> 
+     
+     
+     <div class="form-group">
+     <label> Add job description in detail</label>
+     <textarea rows="5" th:field="${dto.eventdescription}" cols="" class="form-control rounded-0 spi" placeholder="Add description...">
+     
+     </textarea>
+     <small class="text-muted form-text">Description: like Job Type, Salary, Experience....etc</small>
+     
+     </div>
+     
+     <div class="form-group text-center">
+      <button type="submit" class="btn bg-spi1 px-4 py2 rounded-0 text-light">Add Event</button>
+     </div>
+     </form>
+     
+  
+  
+       </div>
+ </div>
+  
+  
+  </section>
+</body>
+</html>

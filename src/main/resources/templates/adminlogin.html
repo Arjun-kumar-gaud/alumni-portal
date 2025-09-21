@@ -1,0 +1,45 @@
+<html th:replace="~{base::layout(~{::section})}">
+<head>
+<title>Home Page</title>
+<link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+<section>
+<div class="container-fluid">
+ <div class="row my-5">
+    <div class="col-sm-4 mx-auto bg-light px-5 py-4 shadow">
+
+      
+ <h4 class="fw-bold"> Admin <span class="text-spi1">Login</span></h2><br><br>
+
+      
+ <div class="alert alert-warning alert-dismissible fade show" th:if="${msg}" role="alert">
+  <strong th:text="${msg}">Holy guacamole!</strong> 
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+     
+    
+      <form class="row g-3" method="post">
+        <div class="col-md-12">
+          <label class="form-label">User Id</label>
+          <input type="text" name="userid" class="form-control rounded-0" placeholder="UserId">
+        </div>
+       
+        <div class="col-md-12">
+          <label for="inputPassword4" class="form-label">Password</label>
+          <input type="password" name="password" class="form-control rounded-0" id="inputPassword4" placeholder="Enter your password">
+        </div>
+        
+           
+        <div class="col-6 mx-auto mt-5 pt-4">
+          <button type="submit" class="btn btn-danger m-2 bg-spi1 fw-semibold text-light rounded-0">Login</button>
+          <button type="reset" class="btn btn-success m-2 fw-semibold text-light rounded-0">Reset</button>
+          
+          </div>
+      </form>
+    </div>
+  </div>  
+  </div>
+</section>
+</body>
+</html>

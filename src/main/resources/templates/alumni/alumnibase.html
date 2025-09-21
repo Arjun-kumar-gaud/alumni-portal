@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:fragment="layout(content)">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<title>Softpro Forever connect</title>
+<meta
+	content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
+	name='viewport' />
+<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+<link rel="stylesheet"
+	href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
+	    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	
+<!--Data Table CSS  -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/1.6.1/css/buttons.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/2.1.3/css/dataTables.bootstrap5.css" />
+
+<link rel="stylesheet" href="../assets/css/ready.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../css/table.css">
+<link rel="stylesheet" href="../css/style.css">
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="/img/spi_logo-removebg-preview.png">
+    <link rel="stylesheet" href="/css/bootstrap.css">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="/js/bootstrap.bundle.js"></script>
+    <script src="/js/script.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <style type="text/css">
+    .popup{
+display:none;
+position: fixed;
+top: 0;
+left: 0;
+height: 100%;
+width: 100%;
+background: rgb(0,0,0,0.5);
+justify-content: center;
+align-items:center;
+z-index: 1000;
+
+}
+.popup-card{
+
+  position: relative;
+  background: white;
+  padding: 5px;
+  border-radius: 6px;
+  box-shadow: 0px 5px 15px rgb(0, 0, 0, 0.3);
+  transform: scale(0.8);
+  opacity: 0;
+  transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out; 
+}
+.popup.show .popup-card{
+  transform :scale(1);
+  opacity: 1;
+  
+}
+
+.popup img{
+    
+    width: 300px;
+    height: 320px;
+    padding: 2px;
+    border-radius: 10px;
+    background-color: white;
+}
+
+#closeBtn{
+     position: absolute;
+     top: 5px;
+     right: 20px;
+     font-size: 34px;
+     color: black;
+     cursor: pointer;
+}
+    
+    
+    @media(max-width:490px){
+    
+    .nav-text{display:none}
+    }  
+    
+    .alumniprofile{
+    height:120px;
+    width:120px;
+    border-radius: 50%;
+    border: 1px solid gray;
+    background: white;
+    
+    }
+    .profile-bg{
+    
+    background-image: url("../img/profile_bg.jpg");
+    background-size: cover;
+    background-rrepeat:norepeat;
+    
+    }
+    </style>
+
+</head>
+<body>
+
+	<div class="wrapper">
+		<div class="main-header">
+			<div class="logo-header">
+				<a href="dashboard" class="text-decoration-none"> <span class="text-spi1">Softpro Forever</span> <span class="text-spi2">Connect</span> </a> 
+				
+				<button class="topbar-toggler more">
+					<i class="la la-ellipsis-v"></i>
+				
+				</button>
+			</div>
+			
+			<nav class="navbar navbar-header navbar-expand-lg">
+				<div class="container-fluid">
+
+					
+					<ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+					
+				
+					
+					
+						 <li class="nav-item dropdown hidden-caret">
+						 <a class="nav-link dropdown-toggle" href="dashboard" id="navbarDropdown"
+							aria-expanded="false"> <i class="la la-home"></i> <span class="nav-text">Dashboard</span>
+						</a>
+							</li>
+							 <li class="nav-item dropdown hidden-caret">
+						 <a class="nav-link dropdown-toggle" href="jobboard" id="navbarDropdown"
+							aria-expanded="false"> <i class="la la-list"></i> <span class="nav-text">Job Board</span>
+						</a>
+							</li>
+							 <li class="nav-item dropdown hidden-caret">
+						 <a class="nav-link dropdown-toggle" href="events" id="navbarDropdown"
+							aria-expanded="false"> <i class="la la-calendar"></i> <span class="nav-text">Events</span>
+						</a>
+							</li>
+							 <li class="nav-item dropdown hidden-caret">
+						 <a class="nav-link dropdown-toggle" href="giveresponse" id="navbarDropdown"
+							aria-expanded="false"> <i class="la la-check-circle"></i> <span class="nav-text">Response</span>
+						</a>
+							</li>
+							
+						
+							
+					
+						
+						<li class="nav-item dropdown hidden-caret">
+						<a
+							class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+							role="button" data-toggle="dropdown" aria-haspopup="true"
+							aria-expanded="false"> <i class="la la-bell"></i> <span
+								class="notification" th:text="${ncount}">4</span>
+						</a>
+							<ul class="dropdown-menu notif-box"
+								aria-labelledby="navbarDropdown">
+								<li>
+									<div class="dropdown-title">You have 4 new notification</div>
+								</li>
+								<li>
+									<div class="notif-center">
+										<a href="#">
+											<div class="notif-icon notif-primary">
+												<i class="la la-user-plus"></i>
+											</div>
+											<div class="notif-content">
+												<span class="block"> New user registered </span> <span
+													class="time">5 minutes ago</span>
+											</div>
+										</a> <a href="#">
+											<div class="notif-icon notif-success">
+												<i class="la la-comment"></i>
+											</div>
+											<div class="notif-content">
+												<span class="block"> Rahmad commented on Admin </span>
+												 <span class="time">12 minutes ago</span>
+											</div>
+										</a> <a href="#">
+											<div class="notif-img">
+												<img src="../assets/img/profile2.jpg" alt="Img Profile">
+											</div>
+											<div class="notif-content">
+												<span class="block"> Reza send messages to you </span> <span
+													class="time">12 minutes ago</span>
+											</div>
+										</a> <a href="#">
+											<div class="notif-icon notif-danger">
+												<i class="la la-heart"></i>
+											</div>
+											<div class="notif-content">
+												<span class="block"> Farrah liked Admin </span> <span
+													class="time">17 minutes ago</span>
+											</div>
+										</a>
+									</div>
+								</li>
+								<li><a class="see-all" href="javascript:void(0);"> <strong>See
+											all notifications</strong> <i class="la la-angle-right"></i>
+								</a></li>
+							</ul></li>
+						<li class="nav-item dropdown"><a
+							class="dropdown-toggle profile-pic text-decoration-none" data-toggle="dropdown"
+							href="#" aria-expanded="false"> 
+			                  <img  th:if="${alumni.profilefic}" th:src="@{'/profile/'+${alumni.profilefic}}" 
+			                  src="../assets/img/profile.jpg" alt="user-img" width="36"
+								class="img-circle">
+								
+								 <img alt="image not found" th:unless="${alumni.profilefic}" src="../assets/img/user_img.jpg" class="img-circle" width="36">
+								
+								<!-- <span th:text="${admininfo.name}"></span> -->
+						</a>
+							<ul class="dropdown-menu dropdown-user text-decoration-none" style="z-index:10;">
+								<li>
+									<div class="user-box">
+										<div class="u-img">
+											<img  th:if="${alumni.profilefic}" th:src="@{'/profile/'+${alumni.profilefic}}" src="../assets/img/profile.jpg" alt="user">
+											 <img alt="usre" th:unless="${alumni.profilefic}" src="../assets/img/user_img.jpg" class="img-fluid w-100 h-100" >
+										</div>
+										<div class="u-text">
+											<!-- <h4 th:text="${admininfo.name}"></h4> -->
+											<p class="text-muted">hr@softproindia.in</p>
+											<a href="viewprofile"
+												class="btn btn-rounded btn-danger btn-sm">View Profile</a>
+										</div>
+									</div>
+								</li>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="myprofile">
+									<i class="ti-user"></i> 
+									Update Profile
+								</a>
+								
+								<a class="dropdown-item" href="updatepass">
+									
+									Change Password
+								</a>
+								
+								
+								
+								<div class="dropdown-divider"></div>
+								
+								<a class="dropdown-item" href="logouts">
+								<i class="fa fa-power-off"></i> Logout</a>
+							</ul> <!-- /.dropdown-user --></li>
+					</ul>
+				</div>
+			</nav>
+		</div>
+		<!--==================================================================================  -->
+	
+		
+		<div class="main-panel" style="width: 100%">
+			<div class="content" style="width: 100%">
+				<div th:replace="${content}"></div>
+			</div>
+			<footer class="footer">
+				<div class="container-fluid">
+					<nav class="pull-left">
+						<ul class="nav">
+							<li class="nav-item"><a class="nav-link"
+								href="#"> Softpro india </a></li>
+							<li class="nav-item"><a class="nav-link" href="#"> Help
+							</a></li>
+							<li class="nav-item"><a class="nav-link"
+								href="#"> Licenses </a>
+							</li>
+						</ul>
+					</nav>
+					<div class="copyright ml-auto">
+						2025, made with <i class="la la-heart heart text-danger"></i> by <a
+							href="#">Arjun kumar</a>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+	
+	
+</body>
+
+<script type="text/javascript">
+	// Select elements
+	let thumbnails = document.querySelectorAll(".thumbnail");
+	let popupBox = document.getElementById("popupBox");
+	let popupImg = document.getElementById("popupImg");
+	let popupCard = document.querySelector(".popup-card");
+	let closeBtn = document.getElementById("closeBtn");
+
+	// Click an image → Show in pop-up with animation
+	thumbnails.forEach(img => {
+	    img.addEventListener("click", function(event) {
+	        popupImg.src = this.src; // Set image in pop-up
+	        popupBox.style.display = "flex"; // Show overlay
+	        setTimeout(() => {
+	            popupBox.classList.add("show"); // Add smooth animation
+	        }, 10);
+	        event.stopPropagation();
+	    });
+	});
+
+	// Click "X" button → Close pop-up
+	closeBtn.addEventListener("click", function() {
+	    popupBox.classList.remove("show"); // Hide smoothly
+	    setTimeout(() => {
+	        popupBox.style.display = "none";
+	    }, 200);
+	});
+
+	// Click outside pop-up → Close smoothly
+	popupBox.addEventListener("click", function(event) {
+	    if (!popupCard.contains(event.target)) {
+	        popupBox.classList.remove("show"); // Hide smoothly
+	        setTimeout(() => {
+	            popupBox.style.display = "none";
+	        }, 200);
+	    }
+	});
+	
+</script>
+
+
+
+<script src="../assets/js/core/jquery.3.2.1.min.js"></script>
+<script src="../assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+<script src="../assets/js/core/popper.min.js"></script>
+<script src="../assets/js/core/bootstrap.min.js"></script>
+<script src="../assets/js/plugin/chartist/chartist.min.js"></script>
+<script src="../assets/js/plugin/chartist/plugin/chartist-plugin-tooltip.min.js"></script>
+
+<!-- <script src="../assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script> -->
+
+<script src="../assets/js/plugin/bootstrap-toggle/bootstrap-toggle.min.js"></script>
+<script src="../assets/js/plugin/jquery-mapael/jquery.mapael.min.js"></script>
+<script src="../assets/js/plugin/jquery-mapael/maps/world_countries.min.js"></script>
+<script src="../assets/js/plugin/chart-circle/circles.min.js"></script>
+<script src="../assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+<script src="../assets/js/ready.min.js"></script>
+<script src="../assets/js/demo.js"></script>
+
+
+<!-- Data table js -->
+	<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.6.1/js/dataTables.buttons.min.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.flash.min.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.html5.min.js"></script>
+	<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.6.1/js/buttons.print.min.js"></script>
+	
+<script type="text/javascript">
+
+
+
+    $(document).ready(function () {
+        $('#example').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pageLength'			//, 'pdf', 'print'
+            ],
+            lengthMenu: [
+                [10, 25, 50, 100, -1],
+                ['10', '25', '50', '100', 'all']
+            ]
+        });
+    });
+    
+  
+    var typed = new Typed('.text', {
+   	    strings: ["UPCOMMING EVENTS", "UPCOMMING EVENTS","UPCOMMING EVENTS"],
+   	    typeSpeed: 50,        // Speed of typing
+   	    backSpeed: 30,        // Speed of backspacing
+   	    backDelay: 500,       // Delay before backspacing starts
+   	    loop: true            // Loop the animation
+   	});
+  
+</script>
+</html>

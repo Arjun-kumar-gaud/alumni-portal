@@ -1,0 +1,59 @@
+<html th:replace="~{alumni/alumnibase::layout(~{::section})}">
+	<head></head>
+	<body>
+		<section>
+			<!-- slider start -->
+                
+                    
+  <div class="container-fluid">
+  <div class="row mt-5">
+          <div class="col-sm-4 mx-auto px-3 p-3" style="background: rgba(204, 94, 75, 0.514);">
+	      <h4 class="text-spi2 fw-bold px-2">Give <span class="text-spi1">Response</span></h4>
+		 </div>
+  </div>
+ <div class="row">
+  
+    <div class="col-sm-4 mx-auto bg-light px-5 py-4 shadow">
+
+      
+           
+
+      
+ <div class="alert alert-warning alert-dismissible fade show" th:if="${msg}" role="alert">
+  <strong th:text="${msg}">Holy</strong> 
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+     
+    
+      <form class="row g-3" method="post">
+        <div class="col-md-12">
+            <label  class="form-label fw-bold">Select your Response type</label>
+            <select name="responsetype" class="form-select rounded-0 spi">
+              <option value="">--Select option--</option>
+              <option value="Feedback">Feedback </option>
+              <option value="Complaints">Complaints</option>
+             
+            </select>
+          </div>
+       
+        <div class="col-md-12">
+          <label  class="form-label fw-bold">Enter Response Message</label>
+          <textarea name="message" rows="3" cols="" class="form-control rounded-0 spi" placeholder="type here...">
+     
+     </textarea>
+        </div>
+        
+           
+        <div class="col-6 mx-auto mt-4 pt-4">
+          <button type="submit" class="btn btn-danger bg-spi1 fw-semibold text-light rounded-0">submit</button>
+          <button type="reset" class="btn btn-success ms-5 fw-semibold text-light rounded-0">Reset</button>
+          
+          </div>
+      </form>
+    </div>
+  </div>  
+  </div> 
+                                
+		</section>
+	</body>
+</html>

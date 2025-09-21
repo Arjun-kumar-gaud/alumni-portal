@@ -1,0 +1,124 @@
+<html th:replace="~{base::layout(~{::section})}">
+<head>
+<title>contact us</title>
+<link href="/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+<section>
+
+ <!-- contact start  -->
+  <div class="row mt-5 py-3">
+    <div class="col-sm-9 mx-auto">
+        <div class="row contact">
+            <div class="col-sm-6">
+                <p >What's on your mind ?</p>
+            </div>
+            <div class="col-sm-6">
+                <span class="">
+                    Wr're here to help! Tell us what you're looking for and well get you connected to the right people.
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+  <!-- contact end -->
+   <!-- next step start  -->
+    <div class="row">
+        <div class="col-sm-9 mx-auto">
+            <div class="row mt-5 text-center">
+                <div class="col-sm-4">
+                    <div class="cont-box py-3"><i class="fa-solid fa-location-dot fs-2 text-spi1"></i> <br> 
+                      <span class="text-gray fw-bold">Address</span>
+                      <br>
+                        
+                        <span class=""> Softpro Tower, Near New Hanuman Temple, Kapoorthala, Aliganj Lucknow - 226006</span>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="cont-box py-3"><i class="fa-solid fa-phone-volume fs-2 text-spi1"></i> <br>
+                       <span class="text-gray fw-bold">Contact</span>
+                      <br> 
+                       
+                        <span class="text-dark"> +91 8423992384</span><br>
+                        <span class="text-dark"> +91 7992087200</span>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="cont-box py-3"><i class="fa-solid fa-envelope-circle-check fs-2 text-spi1"></i> <br>
+                      <span class="text-gray fw-bold">Email Address</span>
+                      <br>
+                       
+                        <span> hr@softproindia.in</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   <!-- next step end -->
+
+   <!-- form start  -->
+
+  <div class="row my-5">
+    <div class="col-sm-9 mx-auto p-5 bg-light shadow">
+      <h4 class="fw-bold">Write <span class="text-spi1">Us.</span></h4><br>
+      
+      <div class="alert alert-warning alert-dismissible fade show" th:if="${msg}" role="alert">
+  <strong th:text="${msg}">Holy guacamole!</strong> 
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+      
+      <form class="row g-3" method="post" th:object="${edto}" enctype="multipart/form-data">
+        
+        <div class="col-md-6">
+          <label  class="form-label">First Name</label>
+          <input type="text" th:field="${edto.firstname}" class="form-control rounded-0 spi" placeholder="Enter your first name">
+        </div>
+        <div class="col-md-6">
+          <label  class="form-label">Last Name</label>
+          <input type="text" th:field="${edto.lastname}" class="form-control rounded-0 spi" placeholder="Enter your lastname">
+        </div>
+        <div class="col-md-6">
+          <label  class="form-label">User Id</label>
+          <input type="text" th:field="${edto.userid}" class="form-control rounded-0 spi" placeholder="Ex: SPI/VT/2024/101..">
+        </div>
+        <div class="col-md-6">
+          <label  class="form-label">contact no.</label>
+          <input type="number" th:field="${edto.contactno}" class="form-control rounded-0 spi" placeholder="Ex: +91 8423662384">
+        </div>
+        
+        <div class="col-md-6">
+          <label  class="form-label">Email Address</label>
+          <input type="email" th:field="${edto.email}" class="form-control rounded-0 spi" placeholder="Ex:softpro2024@gmail.com">
+        </div>
+        
+        
+        <div class="col-md-12">
+          <label  class="form-label">Enquire</label>
+          <textarea id="text" th:field="${edto.enqmessage}" class="form-control rounded-0" style="height:120px; width:100%;" placeholder="Enter your text here"></textarea>
+        </div>
+        
+      
+        
+ 
+        
+       <div class="col-6 mt-5 mx-auto text-center">
+            <button type="submit" class="btn btn-danger bg-sp1 m-2 fw-semibold text-light rounded-0">Submit</button>
+            <button type="reset" class="btn btn-success bg-spi2 m-2 fw-semibold text-light rounded-0">Reset</button>
+          </div>
+      </form>
+    </div>
+  </div>
+   <!-- form end  -->
+
+   <!-- map start  -->
+    <div class="row mt-4">
+      <div class="col-sm-12 mx-auto p-0">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.924439189441!2d81.02331767531298!3d26.87414166174732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399be31d91dbbd2b%3A0xfcb60ea5524d84f7!2sSoftpro%20India%20Full%20Stack%20Academy!5e0!3m2!1sen!2sin!4v1740910713779!5m2!1sen!2sin" width="100%" height="550" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+   <!-- map end -->
+</section>
+</body>
+</html>

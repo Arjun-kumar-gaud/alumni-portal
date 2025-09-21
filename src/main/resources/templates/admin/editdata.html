@@ -1,0 +1,191 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+</head>
+
+<body>
+ <section>
+ 
+  <div class="container-fluid">
+  
+         <div class="row my-5">
+      <div class="col-sm-8 mx-auto bg-light px-5 py-5 shadow">
+                    <h4 class="fw-bold spi2"> Update &nbsp;<span class="text-spi1"> Information</span></h4><br><br>
+       
+        
+       
+
+        <form class="row g-3"method="post" th:object="${dataDto}">
+          <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input type="text"  th:value="*{name}" name="name" class="form-control rounded-0 spi" placeholder="Enter your name..">
+          </div>
+         
+          <div class="col-md-6">
+            <label class="form-label">User Id</label>
+            <input type="text" th:value="*{userid}" name="userid" class="form-control rounded-0 spi" placeholder="Ex: SPI/VT/2024/101..">
+          </div> 
+         
+           <div class="col-md-6 mt-4">
+            <label for="inputPassword4" class="form-label">Password</label>
+            <input type="password" th:value="*{password}" name="password" class="form-control rounded-0 spi" id="inputPassword4" placeholder="Enter your own password">
+          </div>
+          
+           <div class="col-md-6 mt-4">
+            <label  class="form-label">Contact No.</label>
+            <input type="number" th:value="*{contactno}" name="contactno" class="form-control rounded-0 spi" placeholder="Ex: +91 8423992384 ">
+          </div>
+          <div class="col-md-6 mt-4">
+            <label  class="form-label "> Email</label>
+            <input type="email" th:value="*{email}" name="email" class="form-control rounded-0 spi" placeholder="Ex:softpro2024@gmail.com">
+          </div>
+         
+        
+          
+           <div class="col-md-6 mt-4">
+            <label class="form-label">Date of Birth</label>
+            <input type="date" th:value="*{dob}" name="dob" class="form-control rounded-0 spi">
+          </div>
+          
+          <div class="col-12 mt-4">
+            <label for="inputAddress" class="form-label">Address</label>
+            <input type="text" th:value="*{address}" name="address" class="form-control rounded-0 spi" id="inputAddress" placeholder="Enter your address">
+          </div>
+          
+         <div class="col-md-12 mt-4">
+            <label class="form-label">Enter Your College Name</label>
+            <input type="text" th:value="*{collegename}" name="collegename" class="form-control rounded-0 spi" placeholder="Enter your college name">
+          </div>
+          
+          <div class="col-md-6 mt-4">
+            <label for="inputState" class="form-label ">Select your course</label>
+            <select  id="Degree" th:value="*{course}" name="course"  class="form-control rounded-0 spi">
+              <option value="">--Select option--</option>
+              <option value="B.Tech">B.Tech </option>
+              <option value="BCA">BCA </option>
+              <option value="Diploma">Diploma</option>
+              <option value="MCA">MCA </option>
+              <option value="BBA">BBA </option>
+              <option value="BCom">BCom </option>
+              <option value="MTech">M.Tech </option>
+            </select>
+          </div>
+          
+          <div class="col-md-6 mt-4">
+            <label for="branch" class="form-label">Select Your Branch</label>
+            <select id="branch" th:value="*{branch}" name="branch" class="form-control rounded-0 spi">
+                <option value="">--Select Branch--</option>
+                
+             
+                <option value="BCA">BCA (Bachelor of Computer Applications)</option>
+                
+               
+               
+               
+                <option value="B.Tech in computer science and enireeng">B.Tech in computer science and engireeng</option>
+                <option value="BCom in General">BCom in General</option>
+                <option value="BCom in Accounting">BCom in Accounting</option>
+                <option value="BCom in Finance">BCom in Finance</option>
+                <option value="BCom in Taxation">BCom in Taxation</option>
+                <option value="BCom in Management">BCom in Management</option>	
+    
+
+                <option value="Diploma in Computer Science">Diploma in Computer Science</option>
+                <option value="Diploma Electrical engineering">Diploma in Electrical engineering</option>
+                <option value="Diploma in Electronic engineering">Diploma in Electronic engineering</option>
+                <option value="M.Tech in Software Engineering">M.Tech in Software Engineering</option>
+                <option value="M.Tech in Cyber Security">M.Tech in Cyber Security</option>
+                <option value="M.Tech in VLSI Design">M.Tech in VLSI Design</option>
+                <option value="M.Tech in Electrical Engineering">M.Tech in Electrical Engineering</option>
+                <option value="M.Tech in Mechanical Engineering">M.Tech in Mechanical Engineering</option>
+                <option value="M.Tech in Civil Engineering">M.Tech in Civil Engineering</option>
+                <option value="M.Tech in Environmental Engineering">M.Tech in Environmental Engineering</option>
+    
+            </select>
+          </div>
+          
+           <div class="col-md-6 mt-4">  
+            <label  class="form-label">Year</label>
+            <select th:value="*{year}" name="year" class="form-control" >
+            <option value="">--select year--</option>
+            <option value="first year">first year</option>
+            <option value="second year">second year</option>
+            <option value="third year">third year</option>
+            <option value="fourth year">fourth year</option>
+            </select>
+          </div>
+          
+          
+          <div class="col-md-12 p-2 mt-5">
+            <h5>Softpro Details--</h5>
+          </div>
+          
+           <div class="col-md-6 mt-3">
+            <label class="form-label"> Training Batch Year</label>
+            <input type="month" th:value="*{batchyear}" name="batchyear" class="form-control rounded-0 spi">
+          </div>
+          
+          
+           <div class="col-md-6 mt-4">
+            <label for="technology" class="form-label">Select Your Technology</label>
+            <select id="technology" th:value="*{technology}" name="technology" class="form-control rounded-0 spi">
+              <option value="">--Select Programming Language--</option>
+              <option value="Java with spring Boot">Java with spring Boot</option>
+              <option value="Python with Django Framework">Python with Django Framework</option>
+              <option value="php with laravel">php with laravel</option>
+             
+              </select>
+              </div>
+              
+              <div class="col-md-6 mt-4">
+            <label class="form-label">Certificate No.</label>
+            <input type="text" th:value="*{certificateno}" name="certificateno"  class="form-control rounded-0 spi" placeholder="Ex:SP123">
+          </div>
+          
+          <div class="col-md-6 mt-4">
+            <label class="form-label"> Select your Certificate Grade</label>
+            <select th:value="*{certificategrade}" name="certificateno" class="form-control">
+            <option value="">---select--</option>
+            <option value="A++">A++ Grade</option>
+            <option value="A+">A+ Grade</option>
+            <option value="A">A Grade</option>
+            <option value="B+"> B+ Grade</option>
+            <option value="B"> B Grade</option>
+            <option value="c+"> C+ Grade</option>
+            <option value="C"> C Grade</option>
+            <option value="D"> D Grade</option>
+            </select>
+          </div>
+          
+          <div class="col-md-12 mt-4">
+            <label class="form-label"> Select Training Type(Enroll for)</label>
+            <select th:value="*{trainingtype}" name="trainingtype" class="form-control">
+            <option value="">---select--</option>
+            <option value="Summer Training">Summer Training</option>
+            <option value="Summer Training">Industrial Training</option>
+            <option value="Summer Training">Apprenticeship Training</option>
+            <option value="Summer Training">Full Stack Training</option>
+            <option value="Summer Training">Summer Training</option>
+           
+            </select>
+          </div>
+         
+         
+        
+          <div class="col-6 mt-5 mx-auto text-center">
+            <button type="submit" class="btn btn-success bg-sp1 fw-semibold text-light rounded-0" onclick="return confirm('Are you sure want to UPDATE ?')">Submit</button>
+            </div>
+           <br>
+         <br>
+         <br>
+       
+        </form>
+      </div>
+    </div>
+   <!-- form end -->
+  
+  </div>
+ </section>
+ 
+</body>
+</html>

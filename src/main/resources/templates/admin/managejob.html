@@ -1,0 +1,100 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+</head>
+
+<body>
+ <section>
+  <div classs="container-fluid">
+  <div class="row">
+  <div class="card w-100">
+  
+  <div class="card-header">
+  <div class="card-title">
+  <span class="fw-bold"> Recent Job Posted</span>
+  </div>
+  </div>
+  
+  <div class="card-body">
+  
+  <div class="table-responsive">
+  
+  <table class="table table-borderd table-hover scrollbar-table " id="example">
+  <thead>
+    <tr class="text-center">
+       <th>sr.no</th>
+      <th>Company Name</th>
+      <th>Job Banner</th>
+      <th>Company Email</th>
+      <th>Location</th>
+      <th>Posted Date</th>
+      <th>Last Date</th>
+      <th>title</th>
+      <th>Description</th>
+      <th>Apply Link</th>
+      <th>Update</th>
+      <th>Delete</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+  <tr th:each="j, srno:${joblist}">
+  <td class="text-center" th:text="${srno.index+1}">1</td>
+  <td th:text="${j.companyname}">
+  firstname
+  </td>
+  
+   <td>
+  <img class="thumbnail" alt="image not found" th:src="@{'/JobBanner/'+${j.jobbanner}}" style="height:40px; width:40px; cursor:pointer"/>
+  </td>
+  <td th:text="${j.companyemail}">@gmil.com</td>
+  <td th:text="${j.location}">Lucknow</td>
+  <td class="text-center" th:text="${j.posteddate}">01/01/2025</td>
+   <td class="text-center" th:text="${j.lastdate}">01/01/2025</td>
+    <td class="text-center" th:text="${j.title}">title</td>
+     <td class="text-start" th:text="${j.description}">description</td>
+      <td class="text-center" th:text="${j.applylink}">www.softproindia.org</td>
+  <td class="text-center"> 
+   <a th:href="@{updatejob(id=${j.id})}" class="btn px-4 py-2"><i class="fa-solid fa-file-pen" style="color: #48ad34; font-size: 23px;"></i></a>
+   
+ 
+   </td>
+    <td class="text-center"> 
+   <a th:href="@{deletejob(id=${j.id})}" class="text-decoration-none"> 
+  <i class="fa-solid fa-trash-can fa-2" onclick="return confirm('Are you sure want to Delete ?')" style="color: #9a4032; font-size: 23px;"></i>
+  </a>
+  </td>
+   <td class="text-center"> 
+  
+   <a th:href="@{jobstatus(jobid=${j.id})}" class="btn px-4 py-2" th:classappend="(${j.status}=='Active') ? 'btn-success' : 'btn-danger'" th:text="${j.status}" > 
+   
+  </a>
+  
+  </td>
+  
+  </tr>
+  </tbody>
+  
+  </table>
+  <!-- show picture of clicking the pointer start  -->
+   <div class="popup" id="popupBox">
+  <div class="popup-card">
+  <h6 class="fw-bold px-3 pt-2">Job Banner <span id="closeBtn">&times;</span></h6>
+  <img alt="image not found" id="popupImg" src="">
+  </div>
+  </div>
+  
+   <!-- show picture of clicking the pointer start  -->
+  
+  </div>
+  </div>
+  
+  
+  </div>
+  </div>
+  </div>
+ </section>
+ 
+</body>
+</html>

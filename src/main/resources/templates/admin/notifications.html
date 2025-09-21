@@ -1,0 +1,74 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+
+</head>
+<body>
+ 
+  <section>
+  <div class="container-fluid">
+  <div class="row p-2">
+   
+    
+  <div class="col-sm-5 shadow mx-auto bg-light border-2 py-2 px-5 shadow-lg text-center">
+  <div class="alert alert-warning alert-dismissible fade show" th:if="${msg}" role="alert">
+  <strong th:text="${msg}">Holy guacamole!</strong> 
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+  <h3 class="text-spi1 fw-bold"><span class="text-spi2">Add</span> Notification</h3> <br>
+    <form method="post" th:object="${ndto}">
+    
+   <textarea rows="5" th:field="${ndto.notificationmsg}" cols="" required="required" class="form-control rounded-0 spi" placeholder="Text type here.....">
+     
+     </textarea>
+  
+   <br>
+  
+  <input type="submit" value="Add Now" class="fw-bold text-light btn bg-spi1 p-2 mx-auto rounded-0 me-5"/> &nbsp;&nbsp;&nbsp;
+  <input type="reset" value="Reset" class="fw-bold text-light btn bg-spi2 p-2 mx-auto rounded-0"/>   
+  </form>
+ 
+  </div>
+  </div>
+  
+  <div class="row">
+  <div class="card-body">
+  
+  <div class="table-responsive">
+  
+  <table class="table table-borderd table-hover scrollbar-table " id="example">
+  <thead>
+    <tr class="text-center">
+      <th>sr.no</th>
+      
+      <th> Notification Message</th>
+      <th class="text-center">Delete</th>
+   
+      
+    </tr>
+  </thead>
+  
+  <tbody>
+  <tr th:each="d, srno:${nlist}">
+  <td class="text-center" th:text="${srno.index+1}">1</td>
+ 
+  <td th:text="${d.notificationmsg}">letest update</td>
+  
+   <td class="text-center"> 
+  <a th:href="@{deleten(id=${d.id})}" class="text-decoration-none"> 
+  <i class="fa-solid fa-trash-can fa-2" onclick="return confirm('Are you sure want to Delete ?')" style="color: #9a4032; font-size: 23px;"></i>
+  </a>
+  </td>
+  
+ 
+  </tr>
+  </tbody>
+  
+  </table>
+  </div>
+  </div>
+  </div>
+  </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+</head>
+
+<body>
+ <section>
+ 
+ <div classs="container-fluid">
+  
+     <div class="row">
+     <div class="col-sm-8 mx-auto p-5">
+     <div class="card">
+     <div class="card-header">
+     <div class="card-title fw-bold p-3">
+     <h4 class="mt-3">     <span class="text-spi2 fw-bold"> <span class="text-spi1">Update </span> Job</span>
+     </h4>
+     </div>
+     </div>
+     
+     
+     <div class="cord-body px-5 py-3">
+     <div class="alert alert-warning alert-dismissible fade show" th:if="${msg}" role="alert">
+  <strong th:text="${msg}">Holy guacamole!</strong> 
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+     <form enctype="multipart/form-data" method="post" th:object="${dataDto}">
+     <div class="form-group">
+     <label> Add job title</label>
+     <input type="text" th:value="*{title}" name="title" class="form-control rounded-0 spi" placeholder="Enter job title ..">
+     </div>
+     
+      <div class="form-group">
+     <label> Enter company name</label>
+     <input type="text" th:value="*{companyname}" name="companyname"  class="form-control rounded-0 spi" placeholder="Enter company name ..">
+     </div>
+     
+      <div class="form-group">
+     <label> Enter company Email Address</label>
+     <input type="email" th:value="*{companyemail}" name="companyemail"  class="form-control rounded-0 spi" placeholder="Enter Email..">
+     </div>
+     
+      <div class="form-group">
+     <label> Add Job location</label> 
+     <input type="text" th:value="*{location}" name="location" class="form-control rounded-0 spi" placeholder="Enter job title ..">
+     <small class="text-muted form-text"> you can enter your location as a link or indivisual location</small>
+     </div>
+     
+      <div class="form-group">
+     <label> Add Apply Link for job</label>
+     <input type="text" th:value="*{applylink}" name="applylink"  class="form-control rounded-0 spi" placeholder="Apply link">
+     </div>
+     
+      <div class="form-group">
+     <label> Last date for apply</label>
+     <input type="date" th:value="*{lastdate}" name="lastdate"  class="form-control rounded-0 spi">
+     </div>
+    
+     
+     
+     <div class="form-group">
+     <label> add job description in detail</label>
+     <textarea rows="5" th:value="*{description}" name="description" cols="" class="form-control rounded-0 spi" placeholder="Add description">
+     
+     </textarea>
+     <small class="text-muted form-text">Description: like Job Type, Salary, Experience....etc</small>
+     
+     </div>
+     
+     <div class="form-group text-center">
+      <button type="submit" class="btn bg-spi1 px-4 py2 rounded-0 text-light onclick=" onclick="return confirm('Are sure you update details')">Submit</button>
+     </div>
+     </form>
+     </div>
+     </div>
+     </div>
+     </div> 
+ 
+  </div>
+   <script type="text/javascript">
+  var file = document.getElementById("jobbanner");
+  
+  document.getElementById("jobbanner").addEventListener("change",()=>{
+	  
+	  const file = e.target.files[0];
+	  const maxSize = 5 *  1024 * 1024;
+	  if(file.size>maxSize)
+	  {
+		  alert("file size must be less then 5MB.");
+		  e.target.value='';
+	  }
+  })
+  </script>
+  
+  
+ </section>
+ 
+</body>
+</html>

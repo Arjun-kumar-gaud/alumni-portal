@@ -1,0 +1,85 @@
+ <html th:replace="~{alumni/alumnibase::layout(~{::section})}">
+	<head></head>
+	<body>
+		<section>
+			
+	       <div class="container-fluid">
+	          <div class="row mt-5">
+	          <div class="col-md-9 mx-auto">
+	           <div class="d-flex p-0"><div class="px-1 bg-spi2 me-2"></div><h2 class="fw-bold"> Upcomming <span class="text-spi1"> Events</span></h2></div> <br>
+	          </div>
+	            <div class="col-md-9 mx-auto card shadow p-4" th:each="e, srno:${eventlist}">
+	            
+	            
+	            
+	              
+	              <div class="row">
+	                <div class="col-md-4 p-1 d-flex, justify-content-center align-items-center">
+	                  <img th:src="@{'/Ebanner/'+${e.eventbanner}}" alt="image not found" src="../img/3.jpg" style="height: 230px; width: 350px;">
+	                </div>
+	                <div class="col-md-8 p-1">
+	                 <h4 class="fw-bold" th:text="${e.eventname}"> Empowering Your Career: Alumni Webinar Series 2025</h4>
+	                <p th:text="${e.eventtype}" classs="fw-semibold">Confrance</p>
+	               
+	                 <table>
+	                  <tr>
+	                     <td>Hosted by</td>
+	                   <td>:</td>
+	                   <td class="p-2 fw-semibold" th:text="${e.eventhost}">Alumni Association of Softpro India</td>
+	                  </tr>
+	                   <tr>
+	                     <td>Location</td>
+	                   <td>:</td>
+	                   <td class="p-2" th:text="${e.location}">Lucknow</td>
+	                  </tr>
+	                  
+	                   <tr>
+	                     <td>Date and Time</td>
+	                   <td>:</td>
+	                   <td class="p-2" th:text="${e.datetime}">10/10/2025 10::44 pm</td>
+	                  </tr>
+	                  
+	                  <tr>
+	                     <td class="fw-bold">Description</td>
+	                   <td>:</td>
+	                  </tr>
+	                 </table>
+	                 
+	                 <span th:text="${e.eventdescription}">Are you an alumni in tech looking to build your personal brand and expand your network? Join us 
+	                 for an in-depth webinar on how to effectively craft your digital presence.</span>
+	                </div>
+	                </div>
+	              </div>
+	            </div>
+	          </div>
+	       
+	       
+	                          
+		</section>
+	</body>
+</html>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

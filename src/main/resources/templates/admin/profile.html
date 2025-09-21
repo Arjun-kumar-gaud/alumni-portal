@@ -1,0 +1,41 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+</head>
+
+<body>
+ <section>
+ 
+ <div class="container-fluid">
+  <div class="row">
+     <div class="col-md-7 mx-auto">
+       <div class="card">
+          <div class="profile w-50 mx-auto py-5 mb-4">
+              <img class="w-100" alt="" th:src="@{'/profile/' +  ${admininfo.profilepic}}" th:if="${admininfo.profilepic}">
+              <img class="w-100" alt="" src="../assets/img/user_img.jpg" th:unless="${admininfo.profilepic}">
+          </div>
+          
+           <form th:action="@{updateprofile}" method="post" enctype="multipart/form-data">
+               <div class="row">
+                 <div class="col-sm-2"></div>
+                 
+                 <div class="col-sm-4"> 
+                   <input type="file" name="file" accept=".png, .jpg, .jpeg, .bmp" required="required" class="form-control rounded-0">
+                 </div>
+                 
+                 <div class="col-sm-4">
+                    <button type="submit" class="btn-success py-2 px-3 w-100">Update</button>
+                 </div>
+                 
+                 <div class="col-sm-2"></div>
+          </div>
+           </form>
+       </div>
+      </div>
+  </div>
+ </div>
+  
+ </section>
+ 
+</body>
+</html>

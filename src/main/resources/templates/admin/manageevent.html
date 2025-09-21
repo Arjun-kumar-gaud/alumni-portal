@@ -1,0 +1,95 @@
+<html th:replace="~{admin/adminbase::layout(~{::section})}">
+
+<head>
+
+</head>
+<body>
+ 
+  <section>
+ <div classs="container-fluid">
+  <div class="row">
+  <div class="card w-100">
+  
+  <div class="card-header">
+  <div class="card-title">
+  <span class="fw-bold">Recent Events</span>
+  </div>
+  </div>
+  
+  <div class="card-body">
+  
+  <div class="table-responsive">
+  
+  <table class="table table-borderd table-hover scrollbar-table " id="example">
+  <thead>
+    <tr class="text-center">
+       <th>sr.no</th>
+      <th>EventName</th>
+      <th>Event Banner</th>
+      <th>Event-Type</th>
+      <th>Event Host</th>
+      <th>Location</th>
+      <th>Date Time</th>
+      <th>E_Description</th>
+      <th>Delete</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+  <tr th:each="e, srno:${elist}">
+  <td class="text-center" th:text="${srno.index+1}">1</td>
+  <td th:text="${e.eventname}">
+  firstname
+  </td>
+  
+    <td>
+  <img class="thumbnail" alt="image not found" th:src="@{'/Ebanner/'+${e.eventbanner}}" style="height:40px; width:40px; cursor:pointer"/>
+  </td> 
+   <td th:text="${e.eventtype}">Evaluation</td>
+  
+  
+  <td class="text-center" th:text="${e.eventhost}">hoster</td>
+  <td th:text="${e.location}">Lucknow</td>
+   <td class="text-center" th:text="${e.datetime}">01/01/2025</td>
+    
+     <td class="text-center" th:text="${e.Eventdescription}">description</td>
+ 
+    <td class="text-center"> 
+  <a th:href="@{deletevent(id=${e.id})}" class="text-decoration-none"> 
+  <i class="fa-solid fa-trash-can fa-2" onclick="return confirm('Are you sure want to Delete ?')" style="color: #9a4032; font-size: 23px;"></i>
+  </a>
+  </td>
+ 
+   
+   <td class="text-center"> 
+  
+   <a th:href="@{eventstatus(eventid=${e.id})}" class="btn px-4 py-2" th:classappend="(${e.eventstatus}=='Active') ? 'btn-success' : 'btn-danger'" th:text="${e.eventstatus}" > 
+   
+  </a>
+  
+  </td>
+  </tr>
+  </tbody>
+  
+  </table>
+  <!-- show picture of clicking the pointer start  -->
+   <div class="popup" id="popupBox">
+  <div class="popup-card">
+  <h6 class="fw-bold px-3 pt-2">Event Banner <span id="closeBtn">&times;</span></h6>
+  <img alt="image not found" id="popupImg" src="">
+  </div>
+  </div>
+  
+   <!-- show picture of clicking the pointer start  -->
+  
+  </div>
+  </div>
+  
+  
+  </div>
+  </div>
+  </div>
+  </section>
+</body>
+</html>
